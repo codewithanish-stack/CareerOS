@@ -3105,3 +3105,21 @@ p {
 .resume-paper { border-top: 4px solid #b5ff45; }
 .paper-header { border-bottom-color: #78b82a; }.paper-header p,.paper-skills { color: #57851f !important; }
 @media print { .resume-paper { border-top: 0; } }
+
+/* Careerflow-inspired product composition: preserve Career OS features, refresh presentation */
+:root { --content-max: 1180px; --card-radius: 18px; }
+.main-canvas { padding-top: 39px; }
+.page-stack { max-width: var(--content-max); }
+.topbar { background: rgba(8,10,8,.78); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 30; }
+.breadcrumb { font-size: 10px; letter-spacing: .02em; text-transform: uppercase; }.breadcrumb strong { color: #f4ffe8; font-weight: 700; }
+.search-field { background: rgba(23,28,24,.82); border-radius: 999px; height: 38px; }.search-field:focus-within { border-color: rgba(181,255,69,.5); box-shadow: 0 0 0 3px rgba(181,255,69,.08); }
+.welcome-row { margin-bottom: 34px; }.welcome-row h1 { font-size: clamp(36px,5vw,58px); font-weight: 700; text-transform: uppercase; }.page-lede { color: #a3ada3; font-size: 14px; line-height: 1.65; max-width: 540px; }
+.stats-grid { gap: 12px; }.stat-card,.surface-card,.journey-card,.stat-card,.next-action-card,.module-next-card,.empty-module-card,.activity-list,.twin-summary-card,.twin-claim-card,.maker-editor,.network-directory,.chat-panel,.leaderboard-card { border-radius: var(--card-radius); }
+.stat-card { background: linear-gradient(145deg,rgba(23,28,24,.95),rgba(8,10,8,.75)); border-color: #293229; min-height: 92px; padding: 16px; }.stat-card:hover { border-color: rgba(181,255,69,.32); transform: translateY(-2px); }
+.feature-grid { gap: 14px; }.next-action-card { border-radius: 20px; }.surface-card { background: linear-gradient(145deg,rgba(23,28,24,.95),rgba(8,10,8,.7)); border-color: #293229; }.section-heading h2 { font-size: 22px; font-weight: 700; letter-spacing: -.055em; text-transform: uppercase; }
+.journey-grid { gap: 12px; }.journey-card { background: linear-gradient(145deg,rgba(23,28,24,.98),rgba(8,10,8,.75)) !important; border-color: #293229; min-height: 224px; padding: 20px; }.journey-card:hover { border-color: rgba(181,255,69,.4); box-shadow: 0 15px 38px rgba(0,0,0,.22); }.journey-card h3 { font-size: 19px; font-weight: 700; text-transform: uppercase; }.journey-card p { color: #a3ada3; font-size: 10px; line-height: 1.6; }
+.market-hero,.twin-hero,.community-hero,.maker-intro { border-radius: 20px; }.market-section,.twin-section,.community-section { margin-top: 42px; }.market-signal-card,.market-role-card,.challenge-card { border-radius: 16px; }.market-signal-card:hover,.market-role-card:hover,.challenge-card:hover { border-color: rgba(181,255,69,.34); box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+.primary-action,.secondary-action { border-radius: 999px; height: 39px; padding: 0 16px; }.text-action,.light-action { font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }.light-action { color: #b5ff45; }
+.future-horizons,.community-callout,.twin-next-card { border-radius: 20px; }.future-horizon-card { border-radius: 14px; }.future-horizon-card h3,.challenge-card h3,.twin-claim-card h3 { font-weight: 700; text-transform: uppercase; }
+.maker-layout { gap: 18px; }.maker-editor,.maker-preview-wrap { border-radius: 18px; }.resume-paper { border-radius: 4px; }
+@media (max-width: 700px) { .main-canvas { padding-left: 18px; padding-right: 18px; padding-top: 26px; }.topbar { height: 62px; padding-left: 18px; padding-right: 18px; }.search-field { display: none; }.welcome-row { align-items: flex-start; flex-direction: column; gap: 18px; }.header-quick-actions { flex-wrap: wrap; }.stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.section-heading h2 { font-size: 19px; } }

@@ -1,8 +1,9 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import { invokeLLM, type Message } from "./_core/llm";
+import { getLatestResume, getStudentProfile, saveResumeDocument, upsertStudentProfile } from "./db";
 import { z } from "zod";
 
 const mentorMessage = z.object({
@@ -24,6 +25,21 @@ const tailorResumeInput = z.object({
   targetRole: z.string().trim().min(2).max(120),
   jobDescription: z.string().trim().max(8000).optional(),
   profile: mentorProfile.optional(),
+});
+
+const studentProfileInput = z.object({
+  headline: z.string().trim().max(160).optional(),
+  education: z.string().trim().max(120).optional(),
+  focus: z.string().trim().max(120).optional(),
+  interests: z.array(z.string().trim().max(80)).max(8).optional(),
+  strengths: z.array(z.string().trim().max(80)).max(8).optional(),
+  workStyle: z.array(z.string().trim().max(80)).max(8).optional(),
+  isDiscoverable: z.boolean().default(false),
+});
+
+const resumeDocumentInput = z.object({
+  title: z.string().trim().min(1).max(160).default("My resume"),
+  content: z.record(z.string(), z.unknown()),
 });
 
 const mentorFallback = (profile: z.infer<typeof mentorProfile> | undefined) => {
@@ -120,6 +136,20 @@ export const appRouter = router({
     tailorResume: publicProcedure
       .input(tailorResumeInput)
       .mutation(({ input }) => tailorResume(input)),
+  }),
+
+  profile: router({
+    me: protectedProcedure.query(({ ctx }) => getStudentProfile(ctx.user.id)),
+    save: protectedProcedure
+      .input(studentProfileInput)
+      .mutation(({ ctx, input }) => upsertStudentProfile({ userId: ctx.user.id, ...input, isDiscoverable: input.isDiscoverable ? 1 : 0 })),
+  }),
+
+  resume: router({
+    latest: protectedProcedure.query(({ ctx }) => getLatestResume(ctx.user.id)),
+    save: protectedProcedure
+      .input(resumeDocumentInput)
+      .mutation(({ ctx, input }) => saveResumeDocument({ userId: ctx.user.id, title: input.title, content: input.content })),
   }),
 
   // TODO: add feature routers here, e.g.

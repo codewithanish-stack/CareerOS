@@ -1,7 +1,7 @@
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertStudentProfile, InsertUser, ResumeDocument, StudentProfile, InsertResumeDocument, resumeDocuments, studentProfiles, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -133,4 +133,46 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getStudentProfile(userId: number): Promise<StudentProfile | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(studentProfiles).where(eq(studentProfiles.userId, userId)).limit(1);
+  return result[0];
+}
+
+export async function upsertStudentProfile(profile: InsertStudentProfile): Promise<StudentProfile> {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(studentProfiles).values(profile).onDuplicateKeyUpdate({
+    set: {
+      headline: profile.headline,
+      education: profile.education,
+      focus: profile.focus,
+      interests: profile.interests,
+      strengths: profile.strengths,
+      workStyle: profile.workStyle,
+      isDiscoverable: profile.isDiscoverable,
+      updatedAt: new Date(),
+    },
+  });
+  const saved = await getStudentProfile(profile.userId);
+  if (!saved) throw new Error("Student profile was not saved");
+  return saved;
+}
+
+export async function getLatestResume(userId: number): Promise<ResumeDocument | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(resumeDocuments).where(eq(resumeDocuments.userId, userId)).orderBy(desc(resumeDocuments.updatedAt)).limit(1);
+  return result[0];
+}
+
+export async function saveResumeDocument(document: InsertResumeDocument): Promise<ResumeDocument> {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const inserted = await db.insert(resumeDocuments).values(document);
+  const insertedId = Number(inserted[0].insertId);
+  const result = await db.select().from(resumeDocuments).where(eq(resumeDocuments.id, insertedId)).limit(1);
+  if (!result[0]) throw new Error("Resume document was not saved");
+  return result[0];
+}
