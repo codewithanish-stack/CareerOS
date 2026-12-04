@@ -9,6 +9,7 @@ import {
   BookOpen,
   BriefcaseBusiness,
   Check,
+  ChevronDown,
   ChevronRight,
   CircleHelp,
   Compass,
@@ -244,6 +245,34 @@ export function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpe
     try { sessionStorage.setItem("career-os-nav-open", "1"); } catch { /* navigation still works */ }
     onOpenMenu();
   };
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const menus = {
+    features: [
+      { label: "Career DNA", detail: "Find the work that gives you energy.", path: "/career-discovery", icon: Compass },
+      { label: "Adaptive roadmap", detail: "Turn direction into your next milestone.", path: "/roadmap", icon: Target },
+      { label: "Career Twin", detail: "Keep your evidence and goals connected.", path: "/twin", icon: Sparkles },
+      { label: "Opportunity radar", detail: "Find roles, events, and competitions worth testing.", path: "/opportunities", icon: BriefcaseBusiness },
+    ],
+    services: [
+      { label: "Premium toolkit", detail: "Your connected career workspace.", path: "/", icon: Zap },
+      { label: "Resume review", detail: "Tailor your experience to a real role.", path: "/resume", icon: FileText, badge: "Popular" },
+      { label: "Professional identity", detail: "Shape a profile that shows your proof.", path: "/profile", icon: UserRound },
+      { label: "Career starter bundle", detail: "Discovery, roadmap, resume, and mentor in one flow.", path: "/career-discovery", icon: PanelsTopLeft, badge: "Student" },
+    ],
+    students: [
+      { label: "Community hub", detail: "Meet peers, challenges, and shared momentum.", path: "/community", icon: Users },
+      { label: "AI career mentor", detail: "Ask for one useful next step.", path: "/agent", icon: MessageCircleMore },
+      { label: "Project studio", detail: "Turn curiosity into visible proof.", path: "/projects", icon: FolderKanban },
+      { label: "Future horizons", detail: "Explore the bigger Career OS vision.", path: "/", icon: Globe2 },
+    ],
+    resources: [
+      { label: "Resume maker", detail: "Build a clear, honest resume.", path: "/resume-maker", icon: FileText },
+      { label: "Roadmap playbook", detail: "Make progress easier to see.", path: "/roadmap", icon: BookOpen },
+      { label: "Career clarity prompts", detail: "Questions that unlock your next move.", path: "/career-discovery", icon: Lightbulb },
+      { label: "Help center", detail: "Get support from your career agent.", path: "/agent", icon: CircleHelp },
+    ],
+  };
+  const renderProductMenu = (menuKey: keyof typeof menus) => <div className="topbar-dropdown-grid">{menus[menuKey].map(item => { const Icon = item.icon; const badge = (item as { badge?: string }).badge; return <Link href={item.path} onClick={() => { setOpenMenu(null); openNavigationOnSelection(); }} className="topbar-dropdown-item" key={item.label}><span className="topbar-dropdown-icon"><Icon size={17} /></span><span><strong>{item.label}{badge && <em>{badge}</em>}</strong><small>{item.detail}</small></span><ArrowUpRight size={13} /></Link>; })}</div>;
 
   return (
     <>
@@ -257,10 +286,10 @@ export function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpe
       </div>
       <nav className="topbar-product-nav" aria-label="Product navigation">
         <Link href="/resume-maker" onClick={openNavigationOnSelection}>AI Resume Maker</Link>
-        <Link href="/career-discovery" onClick={openNavigationOnSelection}>Features <ChevronRight size={12} /></Link>
-        <Link href="/opportunities" onClick={openNavigationOnSelection}>Services <ChevronRight size={12} /></Link>
-        <Link href="/community" onClick={openNavigationOnSelection}>For students <ChevronRight size={12} /></Link>
-        <Link href="/agent" onClick={openNavigationOnSelection}>Resources <ChevronRight size={12} /></Link>
+        <div className="topbar-menu-wrap"><button type="button" className={cn("topbar-menu-trigger", openMenu === "features" && "is-open")} onClick={() => setOpenMenu(openMenu === "features" ? null : "features")}>Features <ChevronDown size={13} /></button>{openMenu === "features" && <div className="topbar-dropdown">{renderProductMenu("features")}</div>}</div>
+        <div className="topbar-menu-wrap"><button type="button" className={cn("topbar-menu-trigger", openMenu === "services" && "is-open")} onClick={() => setOpenMenu(openMenu === "services" ? null : "services")}>Services <ChevronDown size={13} /></button>{openMenu === "services" && <div className="topbar-dropdown topbar-dropdown--wide">{renderProductMenu("services")}</div>}</div>
+        <div className="topbar-menu-wrap"><button type="button" className={cn("topbar-menu-trigger", openMenu === "students" && "is-open")} onClick={() => setOpenMenu(openMenu === "students" ? null : "students")}>For students <ChevronDown size={13} /></button>{openMenu === "students" && <div className="topbar-dropdown">{renderProductMenu("students")}</div>}</div>
+        <div className="topbar-menu-wrap"><button type="button" className={cn("topbar-menu-trigger", openMenu === "resources" && "is-open")} onClick={() => setOpenMenu(openMenu === "resources" ? null : "resources")}>Resources <ChevronDown size={13} /></button>{openMenu === "resources" && <div className="topbar-dropdown">{renderProductMenu("resources")}</div>}</div>
         <Link href="/twin" onClick={openNavigationOnSelection}>Career intelligence <ArrowUpRight size={12} /></Link>
       </nav>
       <div className="topbar-context"><span className="topbar-context-dot" /> Personal workspace</div>
