@@ -1,5 +1,9 @@
 # Career OS
 
+## Live application
+
+Visit the deployed Career OS application at [careerops-msbgrth3.manus.space](https://careerops-msbgrth3.manus.space).
+
 React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
 
 - `pnpm dev`: development server; honors `PORT` (default 3000).
