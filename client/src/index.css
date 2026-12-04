@@ -3123,3 +3123,49 @@ p {
 .future-horizons,.community-callout,.twin-next-card { border-radius: 20px; }.future-horizon-card { border-radius: 14px; }.future-horizon-card h3,.challenge-card h3,.twin-claim-card h3 { font-weight: 700; text-transform: uppercase; }
 .maker-layout { gap: 18px; }.maker-editor,.maker-preview-wrap { border-radius: 18px; }.resume-paper { border-radius: 4px; }
 @media (max-width: 700px) { .main-canvas { padding-left: 18px; padding-right: 18px; padding-top: 26px; }.topbar { height: 62px; padding-left: 18px; padding-right: 18px; }.search-field { display: none; }.welcome-row { align-items: flex-start; flex-direction: column; gap: 18px; }.header-quick-actions { flex-wrap: wrap; }.stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.section-heading h2 { font-size: 19px; } }
+
+
+/* Careerflow-inspired primary navigation */
+.top-navigation {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.top-navigation-link {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--text-soft);
+  display: inline-flex;
+  font-size: 10px;
+  gap: 6px;
+  padding: 8px 10px;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+  white-space: nowrap;
+}
+
+.top-navigation-link:hover {
+  background: rgba(181, 255, 69, 0.08);
+  border-color: rgba(181, 255, 69, 0.16);
+  color: var(--foreground);
+}
+
+.top-navigation-link.is-active {
+  background: rgba(181, 255, 69, 0.13);
+  border-color: rgba(181, 255, 69, 0.28);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 1180px) {
+  .top-navigation { gap: 0; padding: 0 8px; }
+  .top-navigation-link { padding: 8px 7px; }
+  .top-navigation-link span { display: none; }
+}
+
+@media (max-width: 780px) {
+  .top-navigation { display: none; }
+}
