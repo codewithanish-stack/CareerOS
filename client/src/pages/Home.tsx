@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { readCareerState, useCareerState, writeCareerDNA, RESUME_KEY } from "@/lib/careerState";
 import {
   Activity,
   Accessibility,
@@ -390,142 +391,36 @@ function StatCard({ label, value, change, icon: Icon, tone }: { label: string; v
 }
 
 function DashboardView() {
-  const studentName = (() => {
-    try {
-      const resume = JSON.parse(localStorage.getItem("career-os-resume-maker") ?? "{}") as { name?: string };
-      return resume.name?.trim() || "Student";
-    } catch {
-      return "Student";
-    }
-  })();
-
+  const state = useCareerState();
+  const studentName = state.resume.name?.trim() || "Student";
+  const dnaProgress = state.dna.completed ? 100 : Math.min(100, (state.dna.interests?.length ?? 0) * 12 + (state.dna.strengths?.length ?? 0) * 12);
+  const roadmapProgress = Math.round((state.completedMilestones.length / 6) * 100);
+  const skillsMapped = (state.dna.strengths?.length ?? 0) + (state.dna.interests?.length ?? 0);
   return (
     <div className="page-stack">
-      <section className="welcome-row">
-        <div>
-          <span className="eyebrow eyebrow--glow"><span className="eyebrow-dot" /> Friday, your momentum is building</span>
-          <h1>Good morning, <span className="welcome-name">{studentName}.</span></h1>
-          <p className="page-lede">Turn a little curiosity into a clearer career direction.</p>
-        </div>
-        <div className="header-quick-actions">
-          <Link href="/agent" className="secondary-action"><MessageCircleMore size={16} /> Ask agent</Link>
-          <Link href="/career-discovery" className="primary-action"><Sparkles size={16} /> Continue discovery</Link>
-        </div>
-      </section>
-
-      <section className="stats-grid" aria-label="Career readiness snapshot">
-        <StatCard label="Career DNA" value="72%" change="+8% this week" icon={Sparkles} tone="coral" />
-        <StatCard label="Roadmap progress" value="38%" change="2 milestones active" icon={TrendingUp} tone="violet" />
-        <StatCard label="Skills mapped" value="12" change="4 in motion" icon={Zap} tone="gold" />
-        <StatCard label="Readiness signal" value="64 / 100" change="Trending up" icon={Flame} tone="mint" />
-      </section>
-
+      <section className="welcome-row"><div><span className="eyebrow eyebrow--glow"><span className="eyebrow-dot" /> Your momentum is building</span><h1>Good morning, <span className="welcome-name">{studentName}.</span></h1><p className="page-lede">Turn a little curiosity into a clearer career direction.</p></div><div className="header-quick-actions"><Link href="/agent" className="secondary-action"><MessageCircleMore size={16} /> Ask agent</Link><Link href="/career-discovery" className="primary-action"><Sparkles size={16} /> Continue discovery</Link></div></section>
+      <section className="stats-grid" aria-label="Career readiness snapshot"><StatCard label="Career DNA" value={`${dnaProgress}%`} change={state.dna.completed ? "Saved signal map" : "Complete to personalize"} icon={Sparkles} tone="coral" /><StatCard label="Roadmap progress" value={`${roadmapProgress}%`} change={`${state.completedMilestones.length} milestones complete`} icon={TrendingUp} tone="violet" /><StatCard label="Skills mapped" value={`${skillsMapped}`} change="From your signals" icon={Zap} tone="gold" /><StatCard label="Readiness signal" value={`${Math.min(100, 40 + skillsMapped * 5)} / 100`} change="Updates as you act" icon={Flame} tone="mint" /></section>
       <QualityReadinessPanel />
-
-      <section className="feature-grid">
-        <article className="next-action-card">
-          <div className="card-noise" />
-          <div className="next-action-copy">
-            <div className="card-kicker"><span className="signal-pulse" /> Smart next step</div>
-            <h2>Complete your <span>Career DNA</span></h2>
-            <p>Give your future recommendations better signal by mapping the work that energizes you.</p>
-            <Link href="/career-discovery" className="light-action">Continue discovery <ArrowUpRight size={16} /></Link>
-          </div>
-          <div className="orbit-illustration" aria-hidden="true">
-            <div className="orbit orbit--outer" />
-            <div className="orbit orbit--middle" />
-            <div className="orbit orbit--inner" />
-            <div className="orbit-core"><Sparkles size={20} /></div>
-            <span className="orbit-label orbit-label--top">interests</span>
-            <span className="orbit-label orbit-label--right">strengths</span>
-            <span className="orbit-label orbit-label--bottom">evidence</span>
-          </div>
-        </article>
-
-        <article className="surface-card roadmap-card">
-          <div className="card-heading-row">
-            <div><span className="eyebrow">Current trajectory</span><h3>Your roadmap</h3></div>
-            <Link href="/roadmap" className="round-arrow" aria-label="Open roadmap"><ArrowUpRight size={16} /></Link>
-          </div>
-          <div className="roadmap-score"><strong>38%</strong><span>of your first path is in motion</span></div>
-          <ProgressRail value={38} tone="violet" />
-          <div className="roadmap-steps">
-            <div className="roadmap-step is-complete"><span className="step-marker"><Check size={13} /></span><div><strong>Find your signal</strong><small>Career DNA baseline</small></div><span className="step-status">Done</span></div>
-            <div className="roadmap-step is-current"><span className="step-marker"><span /></span><div><strong>Test a direction</strong><small>Try before you choose</small></div><span className="step-status">Next</span></div>
-            <div className="roadmap-step"><span className="step-marker" /><div><strong>Build the proof</strong><small>Project milestone</small></div><span className="step-status">Locked</span></div>
-          </div>
-        </article>
-      </section>
-
-      <section className="content-grid">
-        <article className="surface-card signal-card">
-          <SectionHeading eyebrow="Career DNA / live signal" title="What is pulling your attention?" action={<Link href="/career-discovery" className="text-action">Explore <ArrowUpRight size={14} /></Link>} />
-          <div className="signal-content">
-            <div className="signal-chart" aria-label="Interest signal chart">
-              <div className="chart-gridline chart-gridline--one" /><div className="chart-gridline chart-gridline--two" /><div className="chart-gridline chart-gridline--three" />
-              <svg viewBox="0 0 460 170" role="img" aria-label="Interest momentum rising across the week">
-                <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#ff6b57" stopOpacity="0.28" /><stop offset="100%" stopColor="#ff6b57" stopOpacity="0" /></linearGradient><linearGradient id="chartLine" x1="0" x2="1"><stop offset="0%" stopColor="#ffae57" /><stop offset="100%" stopColor="#ff5f8f" /></linearGradient></defs>
-                <path d="M0,130 C40,132 54,118 83,121 S123,103 151,109 S189,96 216,103 S252,73 282,84 S323,58 350,69 S390,38 425,49 S445,30 460,34 L460,170 L0,170 Z" fill="url(#chartFill)" />
-                <path d="M0,130 C40,132 54,118 83,121 S123,103 151,109 S189,96 216,103 S252,73 282,84 S323,58 350,69 S390,38 425,49 S445,30 460,34" fill="none" stroke="url(#chartLine)" strokeWidth="3" strokeLinecap="round" />
-                <circle cx="460" cy="34" r="5" fill="#ff6b57" stroke="#16151b" strokeWidth="4" />
-              </svg>
-              <div className="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Now</span></div>
-            </div>
-            <div className="signal-list">
-              <div className="signal-row"><span className="signal-dot signal-dot--coral" /><div><strong>Building things</strong><small>High signal</small></div><span>82%</span></div>
-              <div className="signal-row"><span className="signal-dot signal-dot--gold" /><div><strong>Making sense of data</strong><small>Rising</small></div><span>68%</span></div>
-              <div className="signal-row"><span className="signal-dot signal-dot--violet" /><div><strong>Helping people grow</strong><small>Emerging</small></div><span>54%</span></div>
-            </div>
-          </div>
-        </article>
-
-        <article className="surface-card agent-card">
-          <div className="agent-card-glow" />
-          <div className="card-heading-row"><div><span className="eyebrow">Agent note / 09:42</span><h3>A clearer question</h3></div><span className="agent-orb"><Sparkles size={17} /></span></div>
-          <p className="agent-quote">“What would you be excited to learn even if nobody graded it?”</p>
-          <div className="agent-footer"><span><span className="status-dot" /> Insight unlocked</span><Link href="/agent" className="text-action">Keep exploring <ArrowUpRight size={14} /></Link></div>
-        </article>
-      </section>
-
-      <section className="section-block">
-        <SectionHeading eyebrow="Your connected system" title="Three ways to move forward" action={<Link href="/roadmap" className="text-action">View roadmap <ArrowUpRight size={14} /></Link>} />
-        <div className="journey-grid">
-          <Link href="/career-discovery" className="journey-card journey-card--coral"><span className="journey-index">01</span><span className="journey-icon"><Compass size={20} /></span><h3>Discover</h3><p>Find patterns in what gives you energy.</p><span className="journey-link">Map your signal <ArrowUpRight size={14} /></span></Link>
-          <Link href="/projects" className="journey-card journey-card--violet"><span className="journey-index">02</span><span className="journey-icon"><FolderKanban size={20} /></span><h3>Build</h3><p>Turn a direction into visible proof.</p><span className="journey-link">Open project studio <ArrowUpRight size={14} /></span></Link>
-          <Link href="/profile" className="journey-card journey-card--gold"><span className="journey-index">03</span><span className="journey-icon"><PanelsTopLeft size={20} /></span><h3>Showcase</h3><p>Make your progress easy to understand.</p><span className="journey-link">Shape your story <ArrowUpRight size={14} /></span></Link>
-        </div>
-      </section>
-
-      <section className="activity-row">
-        <SectionHeading eyebrow="Momentum log" title="Recent activity" />
-        <div className="activity-list">
-          <div className="activity-item"><span className="activity-icon activity-icon--coral"><Lightbulb size={15} /></span><div><strong>Career DNA prompt completed</strong><small>Added “building things” to your signal map</small></div><time>Today</time></div>
-          <div className="activity-item"><span className="activity-icon activity-icon--violet"><GraduationCap size={15} /></span><div><strong>Roadmap milestone opened</strong><small>Try before you choose is ready</small></div><time>Yesterday</time></div>
-          <div className="activity-item"><span className="activity-icon activity-icon--gold"><Activity size={15} /></span><div><strong>Readiness signal updated</strong><small>Your evidence score is trending upward</small></div><time>Mon</time></div>
-        </div>
-      </section>
-
-      <section className="future-horizons" id="future-scope" aria-labelledby="future-scope-title">
-        <div className="future-horizons-heading">
-          <div><span className="eyebrow future-scope-label"><span className="eyebrow-dot" /> Future scope / product vision</span><h2 id="future-scope-title">Career OS is growing with you.</h2><p>The current system is the foundation. These future horizons expand it from guidance into a personalized ecosystem from education to employment.</p></div>
-          <span className="future-horizons-mark"><Sparkles size={17} /><span>Future scope</span></span>
-        </div>
-        <div className="future-horizons-grid">
-          {futureHorizons.map((horizon, index) => {
-            const Icon = horizon.icon;
-            return <Link href={horizon.href} className="future-horizon-card" key={horizon.title}>
-              <span className="future-horizon-index">0{index + 1}</span>
-              <span className={cn("future-horizon-icon", `future-horizon-icon--${horizon.tone}`)}><Icon size={17} /></span>
-              <h3>{horizon.title}</h3>
-              <p>{horizon.description}</p>
-              <span className="future-horizon-link">Explore the foundation <ArrowUpRight size={13} /></span>
-            </Link>;
-          })}
-        </div>
-        <div className="future-horizons-footer"><span><span className="status-dot" /> Planned horizons / not yet available</span><span>Long-term vision: from career confusion to career clarity, then from clarity to momentum.</span></div>
-      </section>
+      <section className="feature-grid"><article className="next-action-card"><div className="card-noise" /><div className="next-action-copy"><div className="card-kicker"><span className="signal-pulse" /> Smart next step</div><h2>{state.dna.completed ? <>Build your <span>proof</span></> : <>Complete your <span>Career DNA</span></>}</h2><p>{state.dna.completed ? "Turn your strongest signal into a small project you can show." : "Give your future recommendations better signal by mapping the work that energizes you."}</p><Link href={state.dna.completed ? "/projects" : "/career-discovery"} className="light-action">{state.dna.completed ? "Open project studio" : "Continue discovery"} <ArrowUpRight size={16} /></Link></div><div className="orbit-illustration" aria-hidden="true"><div className="orbit orbit--outer" /><div className="orbit orbit--middle" /><div className="orbit orbit--inner" /><div className="orbit-core"><Sparkles size={20} /></div><span className="orbit-label orbit-label--top">interests</span><span className="orbit-label orbit-label--right">strengths</span><span className="orbit-label orbit-label--bottom">evidence</span></div></article><article className="surface-card roadmap-card"><div className="card-heading-row"><div><span className="eyebrow">Current trajectory</span><h3>Your roadmap</h3></div><Link href="/roadmap" className="round-arrow" aria-label="Open roadmap"><ArrowUpRight size={16} /></Link></div><div className="roadmap-score"><strong>{roadmapProgress}%</strong><span>of your first path is in motion</span></div><ProgressRail value={roadmapProgress} tone="violet" /><div className="roadmap-steps"><div className="roadmap-step is-complete"><span className="step-marker"><Check size={13} /></span><div><strong>Find your signal</strong><small>{state.dna.completed ? "Career DNA baseline" : "Start assessment"}</small></div><span className="step-status">{state.dna.completed ? "Done" : "Next"}</span></div><div className="roadmap-step is-current"><span className="step-marker"><span /></span><div><strong>Test a direction</strong><small>Try before you choose</small></div><span className="step-status">{state.dna.completed ? "Next" : "Later"}</span></div><div className="roadmap-step"><span className="step-marker" /><div><strong>Build the proof</strong><small>Project milestone</small></div><span className="step-status">Locked</span></div></div></article></section>
+      <section className="section-block"><SectionHeading eyebrow="Your connected system" title="Three ways to move forward" action={<Link href="/roadmap" className="text-action">View roadmap <ArrowUpRight size={14} /></Link>} /><div className="journey-grid"><Link href="/career-discovery" className="journey-card journey-card--coral"><span className="journey-index">01</span><span className="journey-icon"><Compass size={20} /></span><h3>Discover</h3><p>Find patterns in what gives you energy.</p><span className="journey-link">Map your signal <ArrowUpRight size={14} /></span></Link><Link href="/projects" className="journey-card journey-card--violet"><span className="journey-index">02</span><span className="journey-icon"><FolderKanban size={20} /></span><h3>Build</h3><p>Turn a direction into visible proof.</p><span className="journey-link">Open project studio <ArrowUpRight size={14} /></span></Link><Link href="/profile" className="journey-card journey-card--gold"><span className="journey-index">03</span><span className="journey-icon"><PanelsTopLeft size={20} /></span><h3>Showcase</h3><p>Make your progress easy to understand.</p><span className="journey-link">Shape your story <ArrowUpRight size={14} /></span></Link></div></section>
+      <section className="future-horizons" id="future-scope" aria-labelledby="future-scope-title"><div className="future-horizons-heading"><div><span className="eyebrow future-scope-label"><span className="eyebrow-dot" /> Future scope / product vision</span><h2 id="future-scope-title">Career OS is growing with you.</h2><p>The current system is the foundation. These future horizons expand it from guidance into a personalized ecosystem from education to employment.</p></div><span className="future-horizons-mark"><Sparkles size={17} /><span>Future scope</span></span></div><div className="future-horizons-grid">{futureHorizons.map((horizon, index) => { const Icon = horizon.icon; return <Link href={horizon.href} className="future-horizon-card" key={horizon.title}><span className="future-horizon-index">0{index + 1}</span><span className={cn("future-horizon-icon", `future-horizon-icon--${horizon.tone}`)}><Icon size={17} /></span><h3>{horizon.title}</h3><p>{horizon.description}</p><span className="future-horizon-link">Explore the foundation <ArrowUpRight size={13} /></span></Link>; })}</div><div className="future-horizons-footer"><span><span className="status-dot" /> Planned horizons / not yet available</span><span>Long-term vision: from career confusion to career clarity, then from clarity to momentum.</span></div></section>
     </div>
   );
+}
+
+function ModuleWorkspace({ meta }: { meta: RouteMeta }) {
+  const Icon = meta.icon;
+  const state = useCareerState();
+  const [draft, setDraft] = useState(state.resume.name ?? "");
+  const [saved, setSaved] = useState(false);
+  const [lane, setLane] = useState(state.dna.focus ?? "direction");
+  const [project, setProject] = useState("");
+  const isLearn = meta.title === "Learn & upskill";
+  const isProjects = meta.title === "Project studio";
+  const isProfile = meta.title === "Professional identity";
+  const saveProfile = () => { const existing = readCareerState().resume; localStorage.setItem(RESUME_KEY, JSON.stringify({ ...existing, name: draft })); window.dispatchEvent(new CustomEvent("career-os-state-change")); setSaved(true); };
+  const saveLane = () => { writeCareerDNA({ ...state.dna, focus: lane }); setSaved(true); };
+  return <div className="page-stack"><section className={cn("module-hero", `module-hero--${meta.accent}`)}><div className="module-hero-copy"><span className="eyebrow"><span className="eyebrow-dot" /> {meta.eyebrow}</span><h1>{meta.title}</h1><p>{meta.description}</p><a href={isLearn ? "#learning-lane" : isProjects ? "#project-brief" : "#identity"} className="module-hero-button"><Sparkles size={16} /> {meta.next}</a></div><div className="module-hero-icon"><Icon size={34} strokeWidth={1.4} /></div></section><div className="module-stat-row"><div className="surface-card module-stat"><span className="eyebrow">Connected signal</span><strong>{state.dna.strengths?.length ?? 0} strengths mapped</strong><span className="module-stat-note"><span className="status-dot" /> Live from Career DNA</span></div><div className="surface-card module-stat"><span className="eyebrow">Next signal</span><strong>{isProjects ? "A visible proof point" : isProfile ? "A clear headline" : "A focused learning lane"}</strong><span className="module-stat-note">Designed to compound</span></div><div className="surface-card module-stat"><span className="eyebrow">Workspace state</span><strong>{saved ? "Saved just now" : "Ready to shape"}</strong><span className="module-stat-note">Private by default</span></div></div>{isLearn && <section id="learning-lane" className="surface-card module-workspace-card"><span className="eyebrow">Learning lane</span><h2>Choose what your next practice should build.</h2><p>Your lane updates the focus used by the dashboard, Mentor, and Career Twin.</p><div className="module-choice-row">{[["direction", "Find a direction"], ["skills", "Build useful skills"], ["proof", "Create proof"]].map(([id, label]) => <button type="button" className={cn("secondary-action", lane === id && "is-selected")} onClick={() => setLane(id)} key={id}>{label}</button>)}</div><button type="button" className="primary-action" onClick={saveLane}>Save learning lane <Check size={14} /></button></section>}{isProjects && <section id="project-brief" className="surface-card module-workspace-card"><span className="eyebrow">Project brief</span><h2>Turn {state.dna.interests?.[0] ?? "your strongest signal"} into a small experiment.</h2><p>Name a project you can finish in one focused session and use as your first proof point.</p><input aria-label="Project brief" value={project} onChange={event => setProject(event.target.value)} placeholder="e.g. Build a one-page study planner" /><button type="button" className="primary-action" onClick={() => setSaved(true)} disabled={!project.trim()}>Save project brief <Check size={14} /></button></section>}{isProfile && <section id="identity" className="surface-card module-workspace-card"><span className="eyebrow">Identity snapshot</span><h2>Make your current direction easy to understand.</h2><label htmlFor="profile-name">Your name</label><input id="profile-name" aria-label="Your name" value={draft} onChange={event => setDraft(event.target.value)} placeholder="Your name" /><p>Signals connected: {(state.dna.interests ?? []).length + (state.dna.strengths ?? []).length}. You can refine this snapshot as your evidence grows.</p><button type="button" className="primary-action" onClick={saveProfile}>Save identity <Check size={14} /></button></section>}{!isLearn && !isProjects && !isProfile && <section className="surface-card module-next-card"><div className="module-next-icon"><Zap size={20} /></div><div><span className="eyebrow">The idea behind this space</span><h2>{meta.detail}</h2><p>This foundation is connected to your private Career OS workspace.</p></div><Link href="/" className="round-arrow" aria-label="Return to overview"><ArrowUpRight size={16} /></Link></section>}</div>;
 }
 
 function ModuleFoundation({ meta }: { meta: RouteMeta }) {
@@ -576,7 +471,7 @@ export default function Home() {
       <Sidebar currentPath={currentPath} isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
       <div className="app-main">
         <Topbar currentPath={currentPath} onOpenMenu={() => setMobileMenuOpen(true)} />
-        <main className="main-canvas">{currentPath === "/" ? <DashboardView /> : <ModuleFoundation meta={routeMeta[currentPath] ?? routeMeta["/agent"]} />}</main>
+        <main className="main-canvas">{currentPath === "/" ? <DashboardView /> : <ModuleWorkspace meta={routeMeta[currentPath] ?? routeMeta["/agent"]} />}</main>
         <footer className="app-footer"><span>Career OS / Phase 01 foundation</span><span>From career confusion to career clarity <span className="footer-spark">✦</span></span></footer>
       </div>
     </div>

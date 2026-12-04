@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
+import { readCareerState, writeRoadmapProgress } from "@/lib/careerState";
 
 type MilestoneStatus = "complete" | "active" | "upcoming" | "locked";
 type Milestone = {
@@ -127,16 +128,7 @@ const phaseMeta = [
   { phase: 4, title: "Show your edge", caption: "Tell the story of your progress with confidence.", accent: "mint" },
 ];
 
-function getStoredCompleted(): string[] {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    if (!value) return [];
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed.filter(item => typeof item === "string") : [];
-  } catch {
-    return [];
-  }
-}
+function getStoredCompleted(): string[] { return readCareerState().completedMilestones; }
 
 function RoadmapHeader({ completedCount, totalCount, onReset }: { completedCount: number; totalCount: number; onReset: () => void }) {
   const progress = Math.round((completedCount / totalCount) * 100);
@@ -155,6 +147,7 @@ function RoadmapHeader({ completedCount, totalCount, onReset }: { completedCount
 
 function MilestoneCard({ milestone, completed, onToggle }: { milestone: Milestone; completed: boolean; onToggle: () => void }) {
   const Icon = milestone.icon;
+  const [showOptions, setShowOptions] = useState(false);
   const status = completed ? "complete" : milestone.status;
   const isLocked = status === "locked";
   return (
@@ -162,7 +155,7 @@ function MilestoneCard({ milestone, completed, onToggle }: { milestone: Mileston
       <div className="milestone-marker-column"><button type="button" className="milestone-check" onClick={onToggle} disabled={isLocked} aria-label={`${completed ? "Mark" : "Complete"} ${milestone.title}`} aria-pressed={completed}>{completed ? <Check size={14} /> : isLocked ? <Lock size={12} /> : <Circle size={9} />}</button><span className="milestone-connector" /></div>
       <div className="milestone-icon"><Icon size={17} /></div>
       <div className="milestone-content"><div className="milestone-topline"><span className="milestone-status">{status === "complete" ? "Completed" : status === "active" ? "Next best move" : status === "locked" ? "Unlocks later" : "Up next"}</span><span className="milestone-duration"><Clock3 size={12} /> {milestone.duration}</span></div><h3>{milestone.title}</h3><p>{milestone.description}</p><div className="milestone-bottom"><div className="milestone-tags">{milestone.tags.map(tag => <span key={tag}>#{tag}</span>)}</div><Link href={isLocked ? "/agent" : milestone.actionPath} className="milestone-action">{isLocked ? "Understand why" : milestone.actionLabel} <ArrowRight size={14} /></Link></div></div>
-      <button type="button" className="milestone-more" aria-label={`More options for ${milestone.title}`}><MoreHorizontal size={16} /></button>
+      <div className="milestone-options"><button type="button" className="milestone-more" aria-label={`More options for ${milestone.title}`} aria-expanded={showOptions} onClick={() => setShowOptions(value => !value)}><MoreHorizontal size={16} /></button>{showOptions && <div className="milestone-options-menu" role="menu"><button type="button" onClick={onToggle}>{completed ? "Mark as active" : "Mark complete"}</button><Link href={milestone.actionPath}>Open related workspace</Link></div>}</div>
     </article>
   );
 }
@@ -177,13 +170,13 @@ export default function Roadmap() {
   const toggleMilestone = (id: string) => {
     setCompletedIds(current => {
       const next = current.includes(id) ? current.filter(item => item !== id) : [...current, id];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      writeRoadmapProgress(next);
       return next;
     });
   };
 
   const resetProgress = () => {
-    localStorage.removeItem(STORAGE_KEY);
+    writeRoadmapProgress([]);
     setCompletedIds([]);
   };
 

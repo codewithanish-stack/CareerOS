@@ -17,9 +17,7 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
-
-const DNA_KEY = "career-os-career-dna";
-const ROADMAP_KEY = "career-os-roadmap-progress";
+import { useCareerState } from "@/lib/careerState";
 
 const labelMap: Record<string, string> = {
   building: "Building things",
@@ -44,22 +42,13 @@ const suggestedPrompts = [
 
 type MentorMessage = { role: "user" | "assistant"; content: string };
 
-function readContext() {
-  try {
-    const dna = JSON.parse(localStorage.getItem(DNA_KEY) ?? "{}") as { education?: string; focus?: string; interests?: string[]; strengths?: string[]; workStyle?: string[] };
-    const completedMilestones = JSON.parse(localStorage.getItem(ROADMAP_KEY) ?? "[]") as string[];
-    return { ...dna, completedMilestones: Array.isArray(completedMilestones) ? completedMilestones : [] };
-  } catch {
-    return { completedMilestones: [] };
-  }
-}
-
 function ContextSignal({ icon: Icon, label, value, tone }: { icon: typeof Sparkles; label: string; value: string; tone: string }) {
   return <div className="mentor-context-signal"><span className={cn("mentor-context-icon", `mentor-context-icon--${tone}`)}><Icon size={15} /></span><span><small>{label}</small><strong>{value}</strong></span></div>;
 }
 
 export default function AIMentor() {
-  const profile = useMemo(() => readContext(), []);
+  const state = useCareerState();
+  const profile = useMemo(() => ({ ...state.dna, completedMilestones: state.completedMilestones }), [state]);
   const [messages, setMessages] = useState<MentorMessage[]>([
     { role: "assistant", content: "Hey, I’m your Career OS Mentor. I can see the signals you’ve chosen and help you turn them into one useful next move. What are you thinking about?" },
   ]);

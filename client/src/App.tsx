@@ -44,7 +44,7 @@ function NavigationFrame({ children }: { children: React.ReactNode }) {
     setMobileMenuOpen(false);
   };
 
-  return <div className="app-shell"><Sidebar currentPath={currentPath} isOpen={mobileMenuOpen} onClose={closeNavigation} /><div className="app-main"><Topbar currentPath={currentPath} onOpenMenu={() => setMobileMenuOpen(true)} /><main className="module-route-frame">{children}</main></div></div>;
+  return <div className="app-shell"><Sidebar currentPath={currentPath} isOpen={mobileMenuOpen} onClose={closeNavigation} /><div className="app-main"><Topbar currentPath={currentPath} onOpenMenu={() => setMobileMenuOpen(true)} /><div className="module-route-frame">{children}</div></div></div>;
 }
 
 function RouteLoading() {

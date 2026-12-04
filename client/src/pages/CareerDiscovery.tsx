@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
+import { notifyCareerStateChanged } from "@/lib/careerState";
 
 type Option = { id: string; label: string; detail?: string; icon?: typeof Compass };
 type StoredAssessment = { education: string; focus: string; interests: string[]; strengths: string[]; workStyle: string[]; completed: boolean };
@@ -153,12 +154,13 @@ export default function CareerDiscovery() {
     if (!canContinue) return;
     if (step === 4) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...assessment, completed: true }));
+      notifyCareerStateChanged();
       setStep(5);
       return;
     }
     setStep(current => Math.min(current + 1, 5));
   };
-  const restart = () => { localStorage.removeItem(STORAGE_KEY); setEducation(""); setFocus(""); setInterests([]); setStrengths([]); setWorkStyle([]); setStep(0); };
+  const restart = () => { localStorage.removeItem(STORAGE_KEY); notifyCareerStateChanged(); setEducation(""); setFocus(""); setInterests([]); setStrengths([]); setWorkStyle([]); setStep(0); };
 
   if (!loaded) return <div className="dna-loading"><span className="status-dot" /> Preparing your assessment...</div>;
   if (step === 5) return <div className="app-shell"><main className="dna-page dna-page--results"><ResultView assessment={assessment} onRestart={restart} /></main></div>;
