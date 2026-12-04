@@ -59,3 +59,13 @@
 - [x] The Mentor server procedure validates message length, message count, and profile context before invoking the managed LLM helper.
 - [ ] Persist Mentor conversations to authenticated database records.
 - [ ] Add streaming responses and richer tool-connected recommendations after the core data modules are persistent.
+
+## Phase 5 — Job market intelligence and resume tailoring
+
+- [x] The Opportunity Radar route presents a market-intelligence workspace with skill momentum signals, exploratory career-path matches, and explicit source status.
+- [x] The prototype clearly distinguishes illustrative intelligence from verified live listings and does not fabricate jobs, deadlines, employers, or application URLs.
+- [x] The Resume Tailoring route accepts a resume draft, target role, and optional job description with validation and local draft persistence.
+- [x] The server-side tailoring engine uses the managed LLM helper and Career DNA context without exposing provider credentials in browser code.
+- [x] Tailoring output is constrained to truthful rewrites, explainable edits, skill gaps to verify, and one next action, with a local fallback when AI is unavailable.
+- [ ] Connect Opportunity Radar to a verified external opportunity and labor-market data source.
+- [ ] Persist resume versions, tailoring history, and applications to authenticated database records.

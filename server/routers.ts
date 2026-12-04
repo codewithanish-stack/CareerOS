@@ -19,6 +19,13 @@ const mentorProfile = z.object({
   completedMilestones: z.array(z.string().max(120)).max(30).optional(),
 });
 
+const tailorResumeInput = z.object({
+  resume: z.string().trim().min(40).max(12000),
+  targetRole: z.string().trim().min(2).max(120),
+  jobDescription: z.string().trim().max(8000).optional(),
+  profile: mentorProfile.optional(),
+});
+
 const mentorFallback = (profile: z.infer<typeof mentorProfile> | undefined) => {
   const firstInterest = profile?.interests?.[0];
   const focus = profile?.focus === "proof" ? "one small proof project" : "one small experiment";
@@ -57,6 +64,41 @@ async function askMentor(messages: z.infer<typeof mentorMessage>[], profile: z.i
   }
 }
 
+async function tailorResume(input: z.infer<typeof tailorResumeInput>) {
+  const fallback = `## Resume tailoring preview\n\nFor **${input.targetRole}**, lead with the evidence that shows how you build, learn, and create outcomes.\n\n### Make these changes first\n- Mirror the role language only where it is truthful to your experience.\n- Turn responsibilities into action + method + result bullets.\n- Move your strongest project or achievement into the first third of the resume.\n\n### One next step\nAdd one measurable outcome to your most relevant project, then review the tailored version for accuracy before using it.`;
+  const profileContext = JSON.stringify(input.profile ?? {});
+  const prompt = [
+    `Target role: ${input.targetRole}`,
+    `Job description (optional): ${input.jobDescription || "Not provided"}`,
+    `Career OS profile context: ${profileContext}`,
+    `Resume draft:\n${input.resume}`,
+  ].join("\n\n");
+
+  try {
+    const completion = await invokeLLM({
+      messages: [
+        {
+          role: "system",
+          content: "You are the resume tailoring engine inside Career OS. Improve a student's resume for a target role without inventing experience, metrics, employers, credentials, or tools. Keep the student's voice and clearly label suggestions. Return concise Markdown with exactly these sections: Match signal, Recommended edits, Rewritten bullets, Skill gaps to verify, and One next step. Explain why the edits fit the target role. Never claim ATS optimization guarantees or job-market certainty.",
+        },
+        { role: "user", content: prompt },
+      ],
+      maxTokens: 900,
+    });
+    const rawContent = completion.choices?.[0]?.message?.content;
+    const content = typeof rawContent === "string"
+      ? rawContent
+      : Array.isArray(rawContent)
+        ? rawContent.map(part => "text" in part ? part.text : "").join("")
+        : "";
+    if (!content.trim()) throw new Error("Resume tailoring returned an empty response");
+    return { content: content.trim(), mode: "ai" as const };
+  } catch (error) {
+    console.warn("[Resume Tailor] Falling back to local guidance:", error);
+    return { content: fallback, mode: "fallback" as const };
+  }
+}
+
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
@@ -75,6 +117,9 @@ export const appRouter = router({
     mentor: publicProcedure
       .input(z.object({ messages: z.array(mentorMessage).min(1).max(12), profile: mentorProfile.optional() }))
       .mutation(({ input }) => askMentor(input.messages, input.profile)),
+    tailorResume: publicProcedure
+      .input(tailorResumeInput)
+      .mutation(({ input }) => tailorResume(input)),
   }),
 
   // TODO: add feature routers here, e.g.

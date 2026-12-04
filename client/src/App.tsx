@@ -4,6 +4,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import CareerDiscovery from "./pages/CareerDiscovery";
 import AIMentor from "./pages/AIMentor";
+import JobMarket from "./pages/JobMarket";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Roadmap from "./pages/Roadmap";
@@ -16,6 +17,7 @@ const appRoutes = [
   "/learn",
   "/projects",
   "/opportunities",
+  "/resume",
   "/profile",
   "/agent",
 ] as const;
@@ -24,7 +26,7 @@ function Router() {
   return (
     <Switch>
       {appRoutes.map(path => (
-        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscovery : path === "/roadmap" ? Roadmap : path === "/agent" ? AIMentor : Home} />
+        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscovery : path === "/roadmap" ? Roadmap : path === "/agent" ? AIMentor : path === "/opportunities" || path === "/resume" ? JobMarket : Home} />
       ))}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

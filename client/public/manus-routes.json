@@ -6,6 +6,7 @@
     { "path": "/learn", "title": "Learn & Upskill" },
     { "path": "/projects", "title": "Project Studio" },
     { "path": "/opportunities", "title": "Opportunity Radar" },
+    { "path": "/resume", "title": "Resume Tailoring" },
     { "path": "/profile", "title": "Professional Identity" },
     { "path": "/agent", "title": "AI Career Agent" }
   ]
