@@ -3423,3 +3423,9 @@ p {
 .topbar-left,
 .topbar-context { display: none; }
 .topbar-product-nav { justify-content: center; }
+
+
+/* The white product header is the primary top navigation; remove the duplicate module strip */
+.top-navigation {
+  display: none !important;
+}
