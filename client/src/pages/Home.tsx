@@ -333,7 +333,7 @@ function DashboardView() {
       <section className="welcome-row">
         <div>
           <span className="eyebrow eyebrow--glow"><span className="eyebrow-dot" /> Friday, your momentum is building</span>
-          <h1>Good morning, <span className="text-gradient">{studentName}.</span></h1>
+          <h1>Good morning, <span className="welcome-name">{studentName}.</span></h1>
           <p className="page-lede">Turn a little curiosity into a clearer career direction.</p>
         </div>
         <div className="header-quick-actions">

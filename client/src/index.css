@@ -3276,3 +3276,12 @@ p {
 @media (max-width: 780px) {
   .top-navigation { overflow: hidden; }
 }
+
+
+/* Fix the dashboard greeting name treatment: readable text, no empty gradient block */
+.welcome-name {
+  color: var(--primary);
+  display: inline;
+  font-weight: 600;
+  text-shadow: 0 0 22px rgba(181, 255, 69, 0.16);
+}
