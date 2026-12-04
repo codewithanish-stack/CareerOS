@@ -3441,3 +3441,32 @@ p {
   .topbar-left .breadcrumb { display: none; }
   .topbar .mobile-menu-button { display: inline-flex; }
 }
+
+
+/* Black and neon-green product header theme */
+.topbar {
+  background: #080a08;
+  border-bottom-color: #293229;
+  color: #ffffff;
+}
+.topbar-brand {
+  border: 1px solid rgba(181, 255, 69, .8);
+  padding: 5px 10px;
+}
+.topbar-brand .brand-name { color: #ffffff; }
+.topbar-brand .brand-name span { color: #b5ff45; }
+.topbar-brand .brand-caption { color: #a3ada3; }
+.topbar-brand .brand-mark__ring { border-color: #b5ff45; }
+.topbar-brand .brand-mark__ring--one { border-left-color: #c8ff78; }
+.topbar-brand .brand-mark__ring--two { border-top-color: #78b82a; }
+.topbar-brand .brand-mark__spark { background: #b5ff45; box-shadow: 0 0 10px rgba(181, 255, 69, .65); }
+.topbar-product-nav a { color: #ffffff; }
+.topbar-product-nav a:hover { color: #b5ff45; }
+.topbar-product-nav svg { color: #a3ada3; }
+.topbar-login { color: #b5ff45; }
+.topbar-signup { background: #b5ff45; color: #080a08; }
+.topbar-signup:hover { background: #c8ff78; }
+
+@media (max-width: 780px) {
+  .topbar-brand { border: 0; padding: 0; }
+}
