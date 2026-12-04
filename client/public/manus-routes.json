@@ -9,6 +9,7 @@
     { "path": "/resume", "title": "Resume Tailoring" },
     { "path": "/resume-maker", "title": "Resume Maker" },
     { "path": "/twin", "title": "AI Career Digital Twin" },
+    { "path": "/community", "title": "Student Community Hub" },
     { "path": "/profile", "title": "Professional Identity" },
     { "path": "/agent", "title": "AI Career Agent" }
   ]

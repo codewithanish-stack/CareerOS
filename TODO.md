@@ -79,3 +79,13 @@
 - [x] Connect Resume Maker to the existing Resume Tailoring engine for role-specific guidance.
 - [ ] Persist Career Twin claims, evidence, consents, and resume versions to authenticated database records.
 - [ ] Add field-level sharing, audit history, multilingual guidance, and voice support.
+
+## Phase 7 — Student Community Hub foundation
+
+- [x] Add student-to-student challenges with join/leave state, categories, durations, participant counts, and point rewards.
+- [x] Add a progress-based leaderboard that explains its scoring model and avoids popularity-based ranking.
+- [x] Add a searchable peer directory with focus areas, skills, online state, and local connection toggles.
+- [x] Add direct messaging composition with selected-peer conversations and local prototype persistence.
+- [x] Add safety and authenticity messaging so demo profiles, scores, and messages are not presented as verified student identities.
+- [ ] Persist challenges, submissions, connections, messages, moderation events, and leaderboard calculations to authenticated services.
+- [ ] Add reporting, blocking, moderation workflows, notifications, and real-time delivery before external launch.

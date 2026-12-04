@@ -27,6 +27,7 @@ import {
   Target,
   TrendingUp,
   UserRound,
+  Users,
   X,
   Zap,
 } from "lucide-react";
@@ -62,6 +63,7 @@ const buildNav: NavItem[] = [
   { label: "Opportunity radar", path: "/opportunities", icon: BriefcaseBusiness },
   { label: "Resume maker", path: "/resume-maker", icon: FileText },
   { label: "Career twin", path: "/twin", icon: Sparkles },
+  { label: "Community hub", path: "/community", icon: Users },
   { label: "Professional identity", path: "/profile", icon: UserRound },
 ];
 
