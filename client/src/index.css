@@ -3241,3 +3241,38 @@ p {
   .topbar-context { display: none; }
   .top-navigation { display: none; }
 }
+
+
+/* Keep both navigation groups visible in the desktop preview */
+.top-navigation {
+  overflow-x: visible;
+}
+
+.top-navigation-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  min-width: 0;
+}
+
+.top-navigation-group {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.top-navigation-group--edge {
+  border-left: 1px solid var(--muted-line);
+  padding-left: 18px;
+}
+
+@media (max-width: 1180px) {
+  .top-navigation-inner { gap: 4px 12px; }
+  .top-navigation-group--edge { padding-left: 12px; }
+}
+
+@media (max-width: 780px) {
+  .top-navigation { overflow: hidden; }
+}

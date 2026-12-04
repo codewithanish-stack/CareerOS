@@ -266,19 +266,22 @@ function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpenMenu: 
     </header>
     <nav className="top-navigation" aria-label="Career OS modules">
       <div className="top-navigation-inner">
-        <span className="top-navigation-label">Your compass</span>
-        {topNav.slice(0, primaryNav.length).map(item => {
-          const Icon = item.icon;
-          const isActive = currentPath === item.path;
-          return <Link href={item.path} className={cn("top-navigation-link", isActive && "is-active")} aria-current={isActive ? "page" : undefined} key={item.path}><Icon size={14} /><span>{item.label}</span></Link>;
-        })}
-        <span className="top-navigation-divider" />
-        <span className="top-navigation-label">Build your edge</span>
-        {topNav.slice(primaryNav.length).map(item => {
-          const Icon = item.icon;
-          const isActive = currentPath === item.path;
-          return <Link href={item.path} className={cn("top-navigation-link", isActive && "is-active")} aria-current={isActive ? "page" : undefined} key={item.path}><Icon size={14} /><span>{item.label}</span></Link>;
-        })}
+        <div className="top-navigation-group">
+          <span className="top-navigation-label">Your compass</span>
+          {topNav.slice(0, primaryNav.length).map(item => {
+            const Icon = item.icon;
+            const isActive = currentPath === item.path;
+            return <Link href={item.path} className={cn("top-navigation-link", isActive && "is-active")} aria-current={isActive ? "page" : undefined} key={item.path}><Icon size={14} /><span>{item.label}</span></Link>;
+          })}
+        </div>
+        <div className="top-navigation-group top-navigation-group--edge">
+          <span className="top-navigation-label">Build your edge</span>
+          {topNav.slice(primaryNav.length).map(item => {
+            const Icon = item.icon;
+            const isActive = currentPath === item.path;
+            return <Link href={item.path} className={cn("top-navigation-link", isActive && "is-active")} aria-current={isActive ? "page" : undefined} key={item.path}><Icon size={14} /><span>{item.label}</span></Link>;
+          })}
+        </div>
       </div>
     </nav>
     </>
