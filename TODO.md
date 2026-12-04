@@ -29,3 +29,13 @@
 - [ ] The managed dev process serves the app on the configured runtime port.
 - [ ] The route manifest responds with HTTP 200 JSON after startup.
 - [ ] The Phase 1 change is committed to the canonical project branch.
+
+## Phase 2 — Student onboarding and Career DNA
+
+- [x] Student onboarding collects education stage and the student's immediate career focus.
+- [x] Career DNA assessment collects curiosity signals, strengths, and preferred work styles with clear selection limits and validation.
+- [x] The assessment provides step-by-step progress, back navigation, save-and-exit language, and automatic local persistence.
+- [x] The results view explains that Career DNA is an evolving signal map rather than a fixed verdict.
+- [x] The results view generates transparent exploration paths from the student's selected signals and links the next action to the existing roadmap and Project Studio foundations.
+- [ ] Connect Career DNA persistence to authenticated database records.
+- [ ] Connect assessment results to the AI Career Agent and adaptive recommendation engine.

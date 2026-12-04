@@ -2,6 +2,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import CareerDiscovery from "./pages/CareerDiscovery";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import { Route, Switch } from "wouter";
@@ -21,7 +22,7 @@ function Router() {
   return (
     <Switch>
       {appRoutes.map(path => (
-        <Route key={path} path={path} component={Home} />
+        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscovery : Home} />
       ))}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
