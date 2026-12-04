@@ -3497,3 +3497,28 @@ p {
   }
   .sidebar-close { display: inline-flex; }
 }
+
+
+/* Quality/readiness benchmark panel */
+.quality-readiness {
+  background: linear-gradient(105deg, rgba(181, 255, 69, .08), rgba(20, 24, 20, .82) 42%, rgba(20, 24, 20, .82));
+  border: 1px solid rgba(181, 255, 69, .22);
+  border-radius: 14px;
+  margin-bottom: 13px;
+  padding: 17px 19px;
+}
+.quality-readiness-heading { align-items: center; display: flex; justify-content: space-between; gap: 20px; }
+.quality-readiness-heading h2 { color: #f2faed; font-size: 17px; font-weight: 500; letter-spacing: -.04em; margin-top: 5px; }
+.quality-score { align-items: baseline; display: flex; gap: 8px; white-space: nowrap; }
+.quality-score strong { color: var(--primary); font-size: 25px; letter-spacing: -.08em; }
+.quality-score span { color: var(--text-soft); font-family: "DM Mono", monospace; font-size: 8px; text-transform: uppercase; }
+.quality-parameters { display: grid; gap: 8px; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 15px; }
+.quality-parameter { align-items: center; background: rgba(8, 10, 8, .5); border: 1px solid rgba(163, 173, 163, .18); border-radius: 9px; display: flex; gap: 8px; min-width: 0; padding: 9px 8px; transition: border-color 180ms ease, background 180ms ease, transform 180ms ease; }
+.quality-parameter:hover { background: rgba(181, 255, 69, .09); border-color: rgba(181, 255, 69, .42); transform: translateY(-1px); }
+.quality-parameter-icon { align-items: center; background: rgba(181, 255, 69, .12); border-radius: 6px; color: var(--primary); display: inline-flex; flex: 0 0 25px; height: 25px; justify-content: center; }
+.quality-parameter > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; }
+.quality-parameter strong { color: #e5f2df; font-size: 9px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quality-parameter small { color: var(--text-soft); font-size: 7px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quality-parameter > svg { color: var(--text-soft); flex: 0 0 auto; margin-left: auto; }
+@media (max-width: 1100px) { .quality-parameters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .quality-readiness-heading { align-items: flex-start; flex-direction: column; gap: 12px; }.quality-parameters { grid-template-columns: repeat(2, minmax(0, 1fr)); }.quality-parameter strong { font-size: 8px; } }

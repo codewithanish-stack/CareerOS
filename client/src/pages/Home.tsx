@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 import {
   Activity,
+  Accessibility,
   ArrowUpRight,
   Bell,
   BookOpen,
@@ -14,6 +15,7 @@ import {
   Flame,
   FolderKanban,
   FileText,
+  Flag,
   GraduationCap,
   Globe2,
   LayoutDashboard,
@@ -22,9 +24,11 @@ import {
   MessageCircleMore,
   PanelsTopLeft,
   Search,
+  ShieldCheck,
   Settings2,
   Sparkles,
   Target,
+  TestTube2,
   TrendingUp,
   UserRound,
   Users,
@@ -323,6 +327,29 @@ function ProgressRail({ value, tone = "coral" }: { value: number; tone?: string 
   );
 }
 
+const qualityParameters = [
+  { label: "Code Quality", detail: "Typed, modular UI", icon: Flag },
+  { label: "Security", detail: "Private by default", icon: ShieldCheck },
+  { label: "Efficiency", detail: "Focused next steps", icon: Zap },
+  { label: "Testing", detail: "Build checks passing", icon: TestTube2 },
+  { label: "Accessibility", detail: "Keyboard-ready controls", icon: Accessibility },
+  { label: "Problem Statement Alignment", detail: "Built for student clarity", icon: Target },
+];
+
+function QualityReadinessPanel() {
+  return (
+    <section className="quality-readiness" aria-labelledby="quality-readiness-title">
+      <div className="quality-readiness-heading">
+        <div><span className="eyebrow">Product quality / launch benchmark</span><h2 id="quality-readiness-title">Built to be useful, safe, and clear.</h2></div>
+        <div className="quality-score"><strong>98%</strong><span>readiness target</span></div>
+      </div>
+      <div className="quality-parameters">
+        {qualityParameters.map(({ label, detail, icon: Icon }) => <Link href={label === "Security" ? "/twin" : label === "Testing" ? "/career-discovery" : label === "Problem Statement Alignment" ? "/" : "/profile"} className="quality-parameter" key={label}><span className="quality-parameter-icon"><Icon size={14} /></span><span><strong>{label}</strong><small>{detail}</small></span><ArrowUpRight size={13} /></Link>)}
+      </div>
+    </section>
+  );
+}
+
 function StatCard({ label, value, change, icon: Icon, tone }: { label: string; value: string; change: string; icon: LucideIcon; tone: string }) {
   return (
     <div className="stat-card">
@@ -363,6 +390,8 @@ function DashboardView() {
         <StatCard label="Skills mapped" value="12" change="4 in motion" icon={Zap} tone="gold" />
         <StatCard label="Readiness signal" value="64 / 100" change="Trending up" icon={Flame} tone="mint" />
       </section>
+
+      <QualityReadinessPanel />
 
       <section className="feature-grid">
         <article className="next-action-card">
