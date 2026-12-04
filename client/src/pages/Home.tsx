@@ -134,13 +134,7 @@ const routeMeta: Record<string, RouteMeta> = {
 };
 
 const allNav = [...primaryNav, ...buildNav, { label: "AI career agent", path: "/agent", icon: MessageCircleMore }];
-const topNav = [
-  { label: "Overview", path: "/", icon: LayoutDashboard },
-  { label: "Discovery", path: "/career-discovery", icon: Compass },
-  { label: "Roadmap", path: "/roadmap", icon: Target },
-  { label: "Community", path: "/community", icon: Users },
-  { label: "Resume Maker", path: "/resume-maker", icon: FileText },
-];
+const topNav = allNav;
 
 const futureHorizons: Array<{ title: string; description: string; icon: LucideIcon; tone: string; href: string }> = [
   { title: "AI Career Digital Twin", description: "An evolving, student-owned view of skills, interests, achievements, and progression.", icon: Sparkles, tone: "coral", href: "/profile" },
@@ -244,6 +238,7 @@ function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpenMenu: 
   const label = currentPath === "/" ? "Overview" : currentItem?.label ?? "Career OS";
 
   return (
+    <>
     <header className="topbar">
       <div className="topbar-left">
         <button className="icon-button mobile-menu-button lg:hidden" onClick={onOpenMenu} aria-label="Open navigation">
@@ -251,13 +246,7 @@ function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpenMenu: 
         </button>
         <div className="breadcrumb"><span>Career OS</span><ChevronRight size={13} /><strong>{label}</strong></div>
       </div>
-      <nav className="top-navigation" aria-label="Primary navigation">
-        {topNav.map(item => {
-          const Icon = item.icon;
-          const isActive = currentPath === item.path;
-          return <Link href={item.path} className={cn("top-navigation-link", isActive && "is-active")} aria-current={isActive ? "page" : undefined} key={item.path}><Icon size={14} /><span>{item.label}</span></Link>;
-        })}
-      </nav>
+      <div className="topbar-context"><span className="topbar-context-dot" /> Personal workspace</div>
       <div className="topbar-actions">
         <label className="search-field">
           <Search size={16} />
@@ -275,6 +264,24 @@ function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpenMenu: 
         </Link>
       </div>
     </header>
+    <nav className="top-navigation" aria-label="Career OS modules">
+      <div className="top-navigation-inner">
+        <span className="top-navigation-label">Your compass</span>
+        {topNav.slice(0, primaryNav.length).map(item => {
+          const Icon = item.icon;
+          const isActive = currentPath === item.path;
+          return <Link href={item.path} className={cn("top-navigation-link", isActive && "is-active")} aria-current={isActive ? "page" : undefined} key={item.path}><Icon size={14} /><span>{item.label}</span></Link>;
+        })}
+        <span className="top-navigation-divider" />
+        <span className="top-navigation-label">Build your edge</span>
+        {topNav.slice(primaryNav.length).map(item => {
+          const Icon = item.icon;
+          const isActive = currentPath === item.path;
+          return <Link href={item.path} className={cn("top-navigation-link", isActive && "is-active")} aria-current={isActive ? "page" : undefined} key={item.path}><Icon size={14} /><span>{item.label}</span></Link>;
+        })}
+      </div>
+    </nav>
+    </>
   );
 }
 
