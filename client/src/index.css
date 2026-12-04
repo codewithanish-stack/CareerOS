@@ -3574,3 +3574,15 @@ p {
 @media (min-width: 781px) {
   .sidebar-scrim { display: none !important; }
 }
+
+.route-loading {
+  align-items: center;
+  color: var(--text-secondary, #a3ada3);
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  min-height: 280px;
+  padding: 32px;
+}
+
+.route-loading .status-dot { flex: 0 0 auto; }

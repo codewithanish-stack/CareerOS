@@ -2,18 +2,21 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import CareerDiscovery from "./pages/CareerDiscovery";
-import AIMentor from "./pages/AIMentor";
-import Community from "./pages/Community";
-import DigitalTwin from "./pages/DigitalTwin";
-import JobMarket from "./pages/JobMarket";
 import Home from "./pages/Home";
-import NotFound from "./pages/NotFound";
-import Roadmap from "./pages/Roadmap";
-import ResumeMaker from "./pages/ResumeMaker";
 import { Sidebar, Topbar } from "./pages/Home";
 import { Route, Switch, useLocation } from "wouter";
-import { useState } from "react";
+import { lazy, Suspense, useState, type ComponentType } from "react";
+
+// Keep the dashboard shell eager, but load feature routes only when a student opens them.
+// This prevents heavyweight editor, chart, and community code from blocking first paint.
+const CareerDiscovery = lazy(() => import("./pages/CareerDiscovery"));
+const AIMentor = lazy(() => import("./pages/AIMentor"));
+const Community = lazy(() => import("./pages/Community"));
+const DigitalTwin = lazy(() => import("./pages/DigitalTwin"));
+const JobMarket = lazy(() => import("./pages/JobMarket"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Roadmap = lazy(() => import("./pages/Roadmap"));
+const ResumeMaker = lazy(() => import("./pages/ResumeMaker"));
 
 const appRoutes = [
   "/",
@@ -44,9 +47,13 @@ function NavigationFrame({ children }: { children: React.ReactNode }) {
   return <div className="app-shell"><Sidebar currentPath={currentPath} isOpen={mobileMenuOpen} onClose={closeNavigation} /><div className="app-main"><Topbar currentPath={currentPath} onOpenMenu={() => setMobileMenuOpen(true)} /><main className="module-route-frame">{children}</main></div></div>;
 }
 
-function withNavigation(Page: React.ComponentType) {
+function RouteLoading() {
+  return <div className="route-loading" role="status" aria-live="polite"><span className="status-dot" /> Loading your workspace...</div>;
+}
+
+function withNavigation(Page: ComponentType) {
   return function NavigatedPage() {
-    return <NavigationFrame><Page /></NavigationFrame>;
+    return <NavigationFrame><Suspense fallback={<RouteLoading />}><Page /></Suspense></NavigationFrame>;
   };
 }
 
@@ -76,7 +83,7 @@ export default function App() {
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <Suspense fallback={<RouteLoading />}><Router /></Suspense>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
