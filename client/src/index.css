@@ -3470,3 +3470,30 @@ p {
 @media (max-width: 780px) {
   .topbar-brand { border: 0; padding: 0; }
 }
+
+
+/* Desktop drawer behavior: top product navigation can open the same left panel as mobile */
+@media (min-width: 781px) {
+  .app-sidebar {
+    left: 0;
+    position: fixed;
+    top: 0;
+    transform: translateX(-102%);
+    transition: transform 220ms ease;
+    z-index: 40;
+  }
+  .app-sidebar.is-open { transform: translateX(0); }
+  .app-shell:has(.app-sidebar.is-open) .app-main {
+    margin-left: var(--sidebar-width);
+    transition: margin-left 220ms ease;
+  }
+  .sidebar-scrim {
+    background: rgba(4, 4, 8, .48);
+    border: 0;
+    display: block;
+    inset: 0;
+    position: fixed;
+    z-index: 35;
+  }
+  .sidebar-close { display: inline-flex; }
+}

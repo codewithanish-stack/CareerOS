@@ -186,13 +186,13 @@ export function Sidebar({ currentPath, isOpen, onClose }: { currentPath: string;
 
   return (
     <>
-      {isOpen && <button className="sidebar-scrim lg:hidden" onClick={onClose} aria-label="Close navigation" />}
+      {isOpen && <button className="sidebar-scrim" onClick={onClose} aria-label="Close navigation" />}
       <aside className={cn("app-sidebar", isOpen && "is-open")}>
         <div className="sidebar-topline">
           <Link href="/" onClick={onClose}>
             <BrandMark />
           </Link>
-          <button className="icon-button sidebar-close lg:hidden" onClick={onClose} aria-label="Close navigation">
+          <button className="icon-button sidebar-close" onClick={onClose} aria-label="Close navigation">
             <X size={18} />
           </button>
         </div>
@@ -508,7 +508,9 @@ function ModuleFoundation({ meta }: { meta: RouteMeta }) {
 
 export default function Home() {
   const [location] = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(() => {
+    try { return sessionStorage.getItem("career-os-nav-open") === "1"; } catch { return false; }
+  });
   const currentPath = location === "/" ? "/" : location.replace(/\/$/, "");
 
   return (
