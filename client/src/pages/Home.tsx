@@ -394,10 +394,10 @@ function DashboardView() {
         </div>
       </section>
 
-      <section className="future-horizons">
+      <section className="future-horizons" id="future-scope" aria-labelledby="future-scope-title">
         <div className="future-horizons-heading">
-          <div><span className="eyebrow"><span className="eyebrow-dot" /> The long view / future scope</span><h2>Career OS is growing with you.</h2><p>The current system is the foundation. These future horizons expand it from guidance into a personalized ecosystem from education to employment.</p></div>
-          <span className="future-horizons-mark"><Sparkles size={18} /></span>
+          <div><span className="eyebrow future-scope-label"><span className="eyebrow-dot" /> Future scope / product vision</span><h2 id="future-scope-title">Career OS is growing with you.</h2><p>The current system is the foundation. These future horizons expand it from guidance into a personalized ecosystem from education to employment.</p></div>
+          <span className="future-horizons-mark"><Sparkles size={17} /><span>Future scope</span></span>
         </div>
         <div className="future-horizons-grid">
           {futureHorizons.map((horizon, index) => {
