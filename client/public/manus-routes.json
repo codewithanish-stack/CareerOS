@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "Career OS Dashboard" },
+    { "path": "/career-discovery", "title": "Career Discovery" },
+    { "path": "/roadmap", "title": "Adaptive Roadmap" },
+    { "path": "/learn", "title": "Learn & Upskill" },
+    { "path": "/projects", "title": "Project Studio" },
+    { "path": "/opportunities", "title": "Opportunity Radar" },
+    { "path": "/profile", "title": "Professional Identity" },
+    { "path": "/agent", "title": "AI Career Agent" }
+  ]
+}

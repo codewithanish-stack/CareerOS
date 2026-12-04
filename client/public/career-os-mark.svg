@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="coral" x1="32" y1="36" x2="220" y2="221" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB36F"/>
+      <stop offset=".48" stop-color="#FF6B57"/>
+      <stop offset="1" stop-color="#FF5F98"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="64" fill="#0B0B0F"/>
+  <ellipse cx="128" cy="128" rx="82" ry="42" transform="rotate(30 128 128)" stroke="url(#coral)" stroke-width="9"/>
+  <ellipse cx="128" cy="128" rx="61" ry="31" transform="rotate(-36 128 128)" stroke="#F6C85F" stroke-opacity=".8" stroke-width="7"/>
+  <circle cx="128" cy="128" r="25" fill="url(#coral)"/>
+  <circle cx="200" cy="65" r="8" fill="#F6C85F"/>
+</svg>
