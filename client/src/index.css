@@ -3285,3 +3285,13 @@ p {
   font-weight: 600;
   text-shadow: 0 0 22px rgba(181, 255, 69, 0.16);
 }
+
+
+/* Global fix for gradient headings: keep the gradient clipped to glyphs, never the full element box */
+.text-gradient {
+  background: linear-gradient(105deg, #b5ff45, #c8ff78 48%, #78b82a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
