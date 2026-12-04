@@ -3429,3 +3429,15 @@ p {
 .top-navigation {
   display: none !important;
 }
+
+
+/* Keep the mobile menu trigger visible after simplifying the desktop header */
+@media (max-width: 780px) {
+  .topbar-left {
+    align-items: center;
+    display: flex !important;
+    order: -1;
+  }
+  .topbar-left .breadcrumb { display: none; }
+  .topbar .mobile-menu-button { display: inline-flex; }
+}
