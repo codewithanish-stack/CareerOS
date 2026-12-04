@@ -164,7 +164,7 @@ function BrandMark() {
   );
 }
 
-function Sidebar({ currentPath, isOpen, onClose }: { currentPath: string; isOpen: boolean; onClose: () => void }) {
+export function Sidebar({ currentPath, isOpen, onClose }: { currentPath: string; isOpen: boolean; onClose: () => void }) {
   const renderNavItem = (item: NavItem) => {
     const Icon = item.icon;
     const isActive = currentPath === item.path;
@@ -233,7 +233,7 @@ function Sidebar({ currentPath, isOpen, onClose }: { currentPath: string; isOpen
   );
 }
 
-function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpenMenu: () => void }) {
+export function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpenMenu: () => void }) {
   const currentItem = allNav.find(item => item.path === currentPath);
   const label = currentPath === "/" ? "Overview" : currentItem?.label ?? "Career OS";
 

@@ -11,7 +11,9 @@ import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Roadmap from "./pages/Roadmap";
 import ResumeMaker from "./pages/ResumeMaker";
-import { Route, Switch } from "wouter";
+import { Sidebar, Topbar } from "./pages/Home";
+import { Route, Switch, useLocation } from "wouter";
+import { useState } from "react";
 
 const appRoutes = [
   "/",
@@ -28,11 +30,33 @@ const appRoutes = [
   "/agent",
 ] as const;
 
+function NavigationFrame({ children }: { children: React.ReactNode }) {
+  const [location] = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const currentPath = location === "/" ? "/" : location.replace(/\/$/, "");
+
+  return <div className="app-shell"><Sidebar currentPath={currentPath} isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} /><div className="app-main"><Topbar currentPath={currentPath} onOpenMenu={() => setMobileMenuOpen(true)} /><main className="module-route-frame">{children}</main></div></div>;
+}
+
+function withNavigation(Page: React.ComponentType) {
+  return function NavigatedPage() {
+    return <NavigationFrame><Page /></NavigationFrame>;
+  };
+}
+
+const CareerDiscoveryWithNavigation = withNavigation(CareerDiscovery);
+const RoadmapWithNavigation = withNavigation(Roadmap);
+const AIMentorWithNavigation = withNavigation(AIMentor);
+const JobMarketWithNavigation = withNavigation(JobMarket);
+const ResumeMakerWithNavigation = withNavigation(ResumeMaker);
+const DigitalTwinWithNavigation = withNavigation(DigitalTwin);
+const CommunityWithNavigation = withNavigation(Community);
+
 function Router() {
   return (
     <Switch>
       {appRoutes.map(path => (
-        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscovery : path === "/roadmap" ? Roadmap : path === "/agent" ? AIMentor : path === "/opportunities" || path === "/resume" ? JobMarket : path === "/resume-maker" ? ResumeMaker : path === "/twin" ? DigitalTwin : path === "/community" ? Community : Home} />
+        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscoveryWithNavigation : path === "/roadmap" ? RoadmapWithNavigation : path === "/agent" ? AIMentorWithNavigation : path === "/opportunities" || path === "/resume" ? JobMarketWithNavigation : path === "/resume-maker" ? ResumeMakerWithNavigation : path === "/twin" ? DigitalTwinWithNavigation : path === "/community" ? CommunityWithNavigation : Home} />
       ))}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
