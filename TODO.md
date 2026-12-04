@@ -39,3 +39,13 @@
 - [x] The results view generates transparent exploration paths from the student's selected signals and links the next action to the existing roadmap and Project Studio foundations.
 - [ ] Connect Career DNA persistence to authenticated database records.
 - [ ] Connect assessment results to the AI Career Agent and adaptive recommendation engine.
+
+## Phase 3 — Interactive roadmap and milestone tracking
+
+- [x] The Roadmap module presents milestones in a connected sequence from signal, to experiment, to proof, to professional identity.
+- [x] Students can expand and collapse roadmap phases and filter milestones by all, next up, or completed.
+- [x] Students can mark eligible milestones complete and see the overall roadmap progress update immediately.
+- [x] The roadmap displays a clear adaptive next-step recommendation with a route into the relevant module.
+- [x] Roadmap progress persists locally across refreshes and includes a clear reset control for the prototype.
+- [ ] Persist roadmap progress to authenticated database records.
+- [ ] Update milestone ordering and recommendations from real student progress and AI signals.

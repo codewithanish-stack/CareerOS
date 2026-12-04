@@ -5,6 +5,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import CareerDiscovery from "./pages/CareerDiscovery";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import Roadmap from "./pages/Roadmap";
 import { Route, Switch } from "wouter";
 
 const appRoutes = [
@@ -22,7 +23,7 @@ function Router() {
   return (
     <Switch>
       {appRoutes.map(path => (
-        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscovery : Home} />
+        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscovery : path === "/roadmap" ? Roadmap : Home} />
       ))}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
