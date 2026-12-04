@@ -37,6 +37,13 @@ describe("Career OS client contracts", () => {
     expect(file("pages/DigitalTwin.tsx")).toContain("setReviewing(reviewing === claim.title ? null : claim.title)");
   });
 
+  it("persists and confirms a Project Studio brief", () => {
+    const home = file("pages/Home.tsx");
+    expect(home).toContain('localStorage.setItem("career-os-project-brief", trimmed)');
+    expect(home).toContain('className="project-brief-saved" role="status"');
+    expect(home).toContain("scrollIntoView({ behavior: \"smooth\", block: \"center\" })");
+  });
+
   it("parses malformed persisted progress defensively", async () => {
     const storage = new Map<string, string>([["career-os-roadmap-progress", "not-json"]]);
     vi.stubGlobal("localStorage", { getItem: (key: string) => storage.get(key) ?? null });
