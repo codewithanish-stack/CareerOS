@@ -3,6 +3,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import CareerDiscovery from "./pages/CareerDiscovery";
+import AIMentor from "./pages/AIMentor";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Roadmap from "./pages/Roadmap";
@@ -23,7 +24,7 @@ function Router() {
   return (
     <Switch>
       {appRoutes.map(path => (
-        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscovery : path === "/roadmap" ? Roadmap : Home} />
+        <Route key={path} path={path} component={path === "/career-discovery" ? CareerDiscovery : path === "/roadmap" ? Roadmap : path === "/agent" ? AIMentor : Home} />
       ))}
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

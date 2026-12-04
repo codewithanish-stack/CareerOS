@@ -49,3 +49,13 @@
 - [x] Roadmap progress persists locally across refreshes and includes a clear reset control for the prototype.
 - [ ] Persist roadmap progress to authenticated database records.
 - [ ] Update milestone ordering and recommendations from real student progress and AI signals.
+
+## Phase 4 — AI Mentor and personalized guidance
+
+- [x] The AI Agent route provides a contextual Mentor chat surface with Markdown-capable responses, loading states, and duplicate-submit prevention.
+- [x] The Mentor receives the student's saved Career DNA and roadmap signals as server-side context without exposing service credentials in frontend code.
+- [x] The Mentor prompt explains why guidance is recommended, prefers one useful next step, and prohibits fabricated jobs, opportunities, deadlines, sources, or application links.
+- [x] The Mentor provides suggested prompts, context signals, refresh-thread behavior, and graceful fallback guidance when the live AI service is unavailable.
+- [x] The Mentor server procedure validates message length, message count, and profile context before invoking the managed LLM helper.
+- [ ] Persist Mentor conversations to authenticated database records.
+- [ ] Add streaming responses and richer tool-connected recommendations after the core data modules are persistent.
