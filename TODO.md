@@ -69,3 +69,13 @@
 - [x] Tailoring output is constrained to truthful rewrites, explainable edits, skill gaps to verify, and one next action, with a local fallback when AI is unavailable.
 - [ ] Connect Opportunity Radar to a verified external opportunity and labor-market data source.
 - [ ] Persist resume versions, tailoring history, and applications to authenticated database records.
+
+## Phase 6 — Career Twin and Resume Maker foundation
+
+- [x] Add a private-by-default AI Career Twin view with inspectable signals, evidence labels, confidence states, and correction language.
+- [x] Add explicit privacy messaging so the current twin is presented as a student-owned, exploratory profile rather than an authoritative judgment.
+- [x] Add a Resume Maker with editable header, summary, skills, experience, and project sections.
+- [x] Add local draft persistence, live resume preview, JSON export, reset controls, and print-to-PDF support.
+- [x] Connect Resume Maker to the existing Resume Tailoring engine for role-specific guidance.
+- [ ] Persist Career Twin claims, evidence, consents, and resume versions to authenticated database records.
+- [ ] Add field-level sharing, audit history, multilingual guidance, and voice support.

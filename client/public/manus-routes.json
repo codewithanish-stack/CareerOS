@@ -7,6 +7,8 @@
     { "path": "/projects", "title": "Project Studio" },
     { "path": "/opportunities", "title": "Opportunity Radar" },
     { "path": "/resume", "title": "Resume Tailoring" },
+    { "path": "/resume-maker", "title": "Resume Maker" },
+    { "path": "/twin", "title": "AI Career Digital Twin" },
     { "path": "/profile", "title": "Professional Identity" },
     { "path": "/agent", "title": "AI Career Agent" }
   ]

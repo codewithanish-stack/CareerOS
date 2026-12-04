@@ -13,6 +13,7 @@ import {
   Compass,
   Flame,
   FolderKanban,
+  FileText,
   GraduationCap,
   Globe2,
   LayoutDashboard,
@@ -59,6 +60,8 @@ const primaryNav: NavItem[] = [
 const buildNav: NavItem[] = [
   { label: "Project studio", path: "/projects", icon: FolderKanban },
   { label: "Opportunity radar", path: "/opportunities", icon: BriefcaseBusiness },
+  { label: "Resume maker", path: "/resume-maker", icon: FileText },
+  { label: "Career twin", path: "/twin", icon: Sparkles },
   { label: "Professional identity", path: "/profile", icon: UserRound },
 ];
 
