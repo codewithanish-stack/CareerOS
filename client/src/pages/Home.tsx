@@ -295,12 +295,21 @@ function StatCard({ label, value, change, icon: Icon, tone }: { label: string; v
 }
 
 function DashboardView() {
+  const studentName = (() => {
+    try {
+      const resume = JSON.parse(localStorage.getItem("career-os-resume-maker") ?? "{}") as { name?: string };
+      return resume.name?.trim() || "Student";
+    } catch {
+      return "Student";
+    }
+  })();
+
   return (
     <div className="page-stack">
       <section className="welcome-row">
         <div>
           <span className="eyebrow eyebrow--glow"><span className="eyebrow-dot" /> Friday, your momentum is building</span>
-          <h1>Good morning, <span className="text-gradient">explorer.</span></h1>
+          <h1>Good morning, <span className="text-gradient">{studentName}.</span></h1>
           <p className="page-lede">Turn a little curiosity into a clearer career direction.</p>
         </div>
         <div className="header-quick-actions">
