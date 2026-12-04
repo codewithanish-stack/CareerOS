@@ -14,6 +14,7 @@ import {
   Flame,
   FolderKanban,
   GraduationCap,
+  Globe2,
   LayoutDashboard,
   Lightbulb,
   Menu,
@@ -128,6 +129,18 @@ const routeMeta: Record<string, RouteMeta> = {
 };
 
 const allNav = [...primaryNav, ...buildNav, { label: "AI career agent", path: "/agent", icon: MessageCircleMore }];
+
+const futureHorizons: Array<{ title: string; description: string; icon: LucideIcon; tone: string; href: string }> = [
+  { title: "AI Career Digital Twin", description: "An evolving, student-owned view of skills, interests, achievements, and progression.", icon: Sparkles, tone: "coral", href: "/profile" },
+  { title: "Predictive market intelligence", description: "Spot emerging industry signals and the capabilities future roles may ask for.", icon: TrendingUp, tone: "violet", href: "/opportunities" },
+  { title: "Autonomous career agent", description: "Let trusted agents manage recommendations and milestones with your permission.", icon: MessageCircleMore, tone: "gold", href: "/agent" },
+  { title: "Multilingual guidance", description: "Make career clarity more accessible through regional language and voice experiences.", icon: Globe2, tone: "mint", href: "/agent" },
+  { title: "Virtual career simulations", description: "Try realistic professional tasks before committing to a direction.", icon: Target, tone: "pink", href: "/roadmap" },
+  { title: "Skill-based recruitment", description: "Connect demonstrated skills, practical projects, and verified competencies to opportunity.", icon: BriefcaseBusiness, tone: "coral", href: "/opportunities" },
+  { title: "Global opportunity network", description: "Open pathways to international internships, competitions, mentors, and learning.", icon: Globe2, tone: "blue", href: "/opportunities" },
+  { title: "Personalized learning intelligence", description: "Adapt learning pathways as your progress and career goals evolve.", icon: BookOpen, tone: "violet", href: "/learn" },
+  { title: "Institutional integration", description: "Give schools and colleges a dedicated, privacy-aware career development layer.", icon: GraduationCap, tone: "gold", href: "/profile" },
+];
 
 function BrandMark() {
   return (
@@ -379,6 +392,26 @@ function DashboardView() {
           <div className="activity-item"><span className="activity-icon activity-icon--violet"><GraduationCap size={15} /></span><div><strong>Roadmap milestone opened</strong><small>Try before you choose is ready</small></div><time>Yesterday</time></div>
           <div className="activity-item"><span className="activity-icon activity-icon--gold"><Activity size={15} /></span><div><strong>Readiness signal updated</strong><small>Your evidence score is trending upward</small></div><time>Mon</time></div>
         </div>
+      </section>
+
+      <section className="future-horizons">
+        <div className="future-horizons-heading">
+          <div><span className="eyebrow"><span className="eyebrow-dot" /> The long view / future scope</span><h2>Career OS is growing with you.</h2><p>The current system is the foundation. These future horizons expand it from guidance into a personalized ecosystem from education to employment.</p></div>
+          <span className="future-horizons-mark"><Sparkles size={18} /></span>
+        </div>
+        <div className="future-horizons-grid">
+          {futureHorizons.map((horizon, index) => {
+            const Icon = horizon.icon;
+            return <Link href={horizon.href} className="future-horizon-card" key={horizon.title}>
+              <span className="future-horizon-index">0{index + 1}</span>
+              <span className={cn("future-horizon-icon", `future-horizon-icon--${horizon.tone}`)}><Icon size={17} /></span>
+              <h3>{horizon.title}</h3>
+              <p>{horizon.description}</p>
+              <span className="future-horizon-link">Explore the foundation <ArrowUpRight size={13} /></span>
+            </Link>;
+          })}
+        </div>
+        <div className="future-horizons-footer"><span><span className="status-dot" /> Planned horizons / not yet available</span><span>Long-term vision: from career confusion to career clarity, then from clarity to momentum.</span></div>
       </section>
     </div>
   );
