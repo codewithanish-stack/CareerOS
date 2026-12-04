@@ -3309,3 +3309,117 @@ p {
 @media (max-width: 780px) {
   .module-route-frame > .app-shell { min-height: calc(100vh - 64px); }
 }
+
+
+/* Career OS product header inspired by the supplied reference */
+.topbar {
+  background: #ffffff;
+  border-bottom-color: #e8edf4;
+  color: #111827;
+  gap: 18px;
+  height: 78px;
+  padding-left: clamp(20px, 4vw, 58px);
+  padding-right: clamp(20px, 4vw, 58px);
+}
+
+.topbar-brand {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.topbar-brand .brand-lockup { gap: 8px; }
+.topbar-brand .brand-name { color: #172033; font-size: 18px; }
+.topbar-brand .brand-name span { color: #2878dc; }
+.topbar-brand .brand-caption { color: #8793a6; }
+.topbar-brand .brand-mark__ring { border-color: #2878dc; }
+.topbar-brand .brand-mark__ring--one { border-left-color: #63a6f2; }
+.topbar-brand .brand-mark__ring--two { border-top-color: #2878dc; }
+.topbar-brand .brand-mark__spark { background: #f07826; box-shadow: 0 0 10px rgba(240, 120, 38, .45); }
+
+.topbar-left { color: #7d8796; }
+.breadcrumb { color: #8b96a6; }
+.breadcrumb strong { color: #202b3d; }
+.topbar-product-nav {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: clamp(12px, 1.6vw, 27px);
+  justify-content: center;
+  min-width: 0;
+}
+.topbar-product-nav a {
+  align-items: center;
+  color: #172033;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 500;
+  gap: 4px;
+  white-space: nowrap;
+}
+.topbar-product-nav a:hover { color: #2878dc; }
+.topbar-product-nav svg { color: #7a8799; transform: rotate(90deg); }
+.topbar-product-nav a:last-child svg { transform: none; }
+.topbar-context { color: #8692a3; margin: 0; }
+.topbar-context-dot { background: #2e9b65; box-shadow: 0 0 8px rgba(46, 155, 101, .5); }
+.topbar-actions { gap: 10px; }
+.topbar-login {
+  color: #1767c4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.topbar-signup {
+  background: #d94f0b;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  padding: 14px 17px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.topbar-signup:hover { background: #b83e07; }
+.topbar .search-field,
+.topbar .notification-button,
+.topbar .user-chip { display: none; }
+
+.top-navigation {
+  background: #ffffff;
+  border-bottom-color: #e8edf4;
+  border-top-color: #f5f7fa;
+}
+.top-navigation-label { color: #8793a6; }
+.top-navigation-divider,
+.top-navigation-group--edge { border-color: #e2e8f0; }
+.top-navigation-link { color: #516074; }
+.top-navigation-link:hover { background: #eef6ff; border-color: #d5e8fb; color: #1767c4; }
+.top-navigation-link.is-active { background: #e9f3ff; border-color: #b9d9fa; color: #1767c4; }
+
+@media (max-width: 1240px) {
+  .topbar-product-nav { gap: 11px; }
+  .topbar-product-nav a { font-size: 10px; }
+  .topbar-context { display: none; }
+}
+@media (max-width: 980px) {
+  .topbar-left { display: none; }
+  .topbar-product-nav { justify-content: flex-start; overflow-x: auto; }
+}
+@media (max-width: 780px) {
+  .topbar { height: 68px; gap: 10px; padding-left: 14px; padding-right: 14px; }
+  .topbar-brand .brand-caption { display: none; }
+  .topbar-brand .brand-name { font-size: 16px; }
+  .topbar-product-nav { display: none; }
+  .topbar-login { display: none; }
+  .topbar-signup { font-size: 10px; padding: 10px 12px; }
+  .top-navigation { display: none; }
+}
+
+
+/* Keep the reference-style product header clean and non-overlapping */
+.topbar-left,
+.topbar-context { display: none; }
+.topbar-product-nav { justify-content: center; }

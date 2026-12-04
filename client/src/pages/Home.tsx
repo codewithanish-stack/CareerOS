@@ -240,14 +240,25 @@ export function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpe
   return (
     <>
     <header className="topbar">
+      <Link href="/" className="topbar-brand" aria-label="Career OS home"><BrandMark /></Link>
       <div className="topbar-left">
         <button className="icon-button mobile-menu-button lg:hidden" onClick={onOpenMenu} aria-label="Open navigation">
           <Menu size={19} />
         </button>
         <div className="breadcrumb"><span>Career OS</span><ChevronRight size={13} /><strong>{label}</strong></div>
       </div>
+      <nav className="topbar-product-nav" aria-label="Product navigation">
+        <Link href="/resume-maker">AI Resume Maker</Link>
+        <Link href="/career-discovery">Features <ChevronRight size={12} /></Link>
+        <Link href="/opportunities">Services <ChevronRight size={12} /></Link>
+        <Link href="/community">For students <ChevronRight size={12} /></Link>
+        <Link href="/agent">Resources <ChevronRight size={12} /></Link>
+        <Link href="/twin">Career intelligence <ArrowUpRight size={12} /></Link>
+      </nav>
       <div className="topbar-context"><span className="topbar-context-dot" /> Personal workspace</div>
       <div className="topbar-actions">
+        <Link href="/profile" className="topbar-login">Log in</Link>
+        <Link href="/career-discovery" className="topbar-signup">Get started</Link>
         <label className="search-field">
           <Search size={16} />
           <input aria-label="Search your workspace" placeholder="Search your workspace" />
