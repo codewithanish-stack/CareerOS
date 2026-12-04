@@ -236,24 +236,28 @@ export function Sidebar({ currentPath, isOpen, onClose }: { currentPath: string;
 export function Topbar({ currentPath, onOpenMenu }: { currentPath: string; onOpenMenu: () => void }) {
   const currentItem = allNav.find(item => item.path === currentPath);
   const label = currentPath === "/" ? "Overview" : currentItem?.label ?? "Career OS";
+  const openNavigationOnSelection = () => {
+    try { sessionStorage.setItem("career-os-nav-open", "1"); } catch { /* navigation still works */ }
+    onOpenMenu();
+  };
 
   return (
     <>
     <header className="topbar">
       <Link href="/" className="topbar-brand" aria-label="Career OS home"><BrandMark /></Link>
       <div className="topbar-left">
-        <button className="icon-button mobile-menu-button lg:hidden" onClick={onOpenMenu} aria-label="Open navigation">
+        <button className="icon-button mobile-menu-button lg:hidden" onClick={openNavigationOnSelection} aria-label="Open navigation">
           <Menu size={19} />
         </button>
         <div className="breadcrumb"><span>Career OS</span><ChevronRight size={13} /><strong>{label}</strong></div>
       </div>
       <nav className="topbar-product-nav" aria-label="Product navigation">
-        <Link href="/resume-maker">AI Resume Maker</Link>
-        <Link href="/career-discovery">Features <ChevronRight size={12} /></Link>
-        <Link href="/opportunities">Services <ChevronRight size={12} /></Link>
-        <Link href="/community">For students <ChevronRight size={12} /></Link>
-        <Link href="/agent">Resources <ChevronRight size={12} /></Link>
-        <Link href="/twin">Career intelligence <ArrowUpRight size={12} /></Link>
+        <Link href="/resume-maker" onClick={openNavigationOnSelection}>AI Resume Maker</Link>
+        <Link href="/career-discovery" onClick={openNavigationOnSelection}>Features <ChevronRight size={12} /></Link>
+        <Link href="/opportunities" onClick={openNavigationOnSelection}>Services <ChevronRight size={12} /></Link>
+        <Link href="/community" onClick={openNavigationOnSelection}>For students <ChevronRight size={12} /></Link>
+        <Link href="/agent" onClick={openNavigationOnSelection}>Resources <ChevronRight size={12} /></Link>
+        <Link href="/twin" onClick={openNavigationOnSelection}>Career intelligence <ArrowUpRight size={12} /></Link>
       </nav>
       <div className="topbar-context"><span className="topbar-context-dot" /> Personal workspace</div>
       <div className="topbar-actions">

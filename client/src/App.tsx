@@ -32,10 +32,16 @@ const appRoutes = [
 
 function NavigationFrame({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(() => {
+    try { return sessionStorage.getItem("career-os-nav-open") === "1"; } catch { return false; }
+  });
   const currentPath = location === "/" ? "/" : location.replace(/\/$/, "");
+  const closeNavigation = () => {
+    try { sessionStorage.removeItem("career-os-nav-open"); } catch { /* navigation still closes */ }
+    setMobileMenuOpen(false);
+  };
 
-  return <div className="app-shell"><Sidebar currentPath={currentPath} isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} /><div className="app-main"><Topbar currentPath={currentPath} onOpenMenu={() => setMobileMenuOpen(true)} /><main className="module-route-frame">{children}</main></div></div>;
+  return <div className="app-shell"><Sidebar currentPath={currentPath} isOpen={mobileMenuOpen} onClose={closeNavigation} /><div className="app-main"><Topbar currentPath={currentPath} onOpenMenu={() => setMobileMenuOpen(true)} /><main className="module-route-frame">{children}</main></div></div>;
 }
 
 function withNavigation(Page: React.ComponentType) {
